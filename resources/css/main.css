@@ -7,3 +7,22 @@
 @theme {
   --font-sans: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, Noto Sans, Ubuntu, Cantarell, Helvetica Neue, sans-serif;
 }
+
+.debug {
+  border: 1px solid red !important;
+}
+
+.debug-blue {
+  border: 1px solid blue !important;
+}
+
+.debug-green {
+  border: 1px solid green !important;
+}
+
+@layer base {
+  button:not(:disabled),
+  [role="button"]:not(:disabled) {
+    cursor: pointer;
+  }
+}
