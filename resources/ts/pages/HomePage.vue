@@ -8,8 +8,8 @@
 
       <div class="flex-1 flex">
 
-        <div class="main-content flex-1 p-4 flex">
-          <LocationsMap />
+        <div class="main-content flex-1 min-w-0 p-4 flex">
+          <LocationsMap class="flex-1 min-w-0" />
         </div>
 
         <UDashboardSidebar
@@ -31,7 +31,5 @@
 </template>
 
 <script setup lang="ts">
-import LocationsMap from '~/components/LocationsMap.vue'
-
 const collapsed = ref(true)
 </script>
