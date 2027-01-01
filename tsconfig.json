@@ -2,6 +2,9 @@
   "compilerOptions": {
     "paths": {
       "~/*": ["./resources/ts/*"]
-    }
+    },
+    "types": [
+      "google.maps"
+    ]
   }
 }

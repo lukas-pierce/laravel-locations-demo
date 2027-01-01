@@ -8,4 +8,7 @@ export default {
       primary: 'blue',
     },
   },
+  autoImport: {
+    imports: ['vue', 'vue-router'],
+  },
 } satisfies NuxtUIOptions

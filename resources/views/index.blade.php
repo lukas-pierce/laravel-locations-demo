@@ -9,6 +9,7 @@
   'resources/css/main.css',
   'resources/ts/app.ts',
 ])
+@includeIsolated('snippets.google-maps-loader')
 </head>
 <body>
 <div id="app"></div>
