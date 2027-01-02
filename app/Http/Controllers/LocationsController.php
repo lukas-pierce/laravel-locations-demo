@@ -31,7 +31,7 @@ class LocationsController extends Controller
     }
 
     /**
-     * Get a map node with its ancestors and direct children.
+     * Get a map node with its ancestors and direct children
      */
     public function getLocationMapNode(int $location, LocationChainBuilder $chainBuilder)
     {
@@ -49,6 +49,9 @@ class LocationsController extends Controller
         ]);
     }
 
+    /**
+     * @return Collection<int, Location>
+     */
     private function mapChildren(?int $parentId): Collection
     {
         return Location::withGeoJson(['boundary'])
