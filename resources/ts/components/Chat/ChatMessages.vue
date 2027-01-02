@@ -5,7 +5,7 @@
       :key="item.id"
       :user="item.user"
       :datetime="item.datetime"
-      :is-me="item.isMe"
+      :is-me="item.user.id === auth.user?.id"
     >
       {{ item.content }}
     </ChatMessage>
@@ -14,6 +14,7 @@
 
 <script setup lang="ts">
 const store = useChatStore()
+const auth = useAuthStore()
 
 const messagesContainerRef = useTemplateRef<HTMLDivElement>('messages-container')
 

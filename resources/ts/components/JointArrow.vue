@@ -1,5 +1,5 @@
 <template>
-  <span aria-hidden="true" class="joint-arrow shrink-0 h-px w-4 bg-slate-400">
+  <span aria-hidden="true" class="joint-arrow shrink-0 h-px w-4 text-neutral-400">
     <span class="joint-arrow-line" />
     <span class="joint-arrow-head" />
   </span>
