@@ -1,5 +1,6 @@
 import axios, { type AxiosInstance } from 'axios'
 
+import AuthApi from './auth'
 import LocationsApi from './locations'
 
 export default class Api {
@@ -8,6 +9,7 @@ export default class Api {
   public readonly axios: AxiosInstance
 
   // api modules
+  public readonly auth: AuthApi
   public readonly locations: LocationsApi
 
   constructor() {
@@ -19,6 +21,7 @@ export default class Api {
     this.axios = axiosInstance
 
     // create api modules
+    this.auth = new AuthApi(axiosInstance)
     this.locations = new LocationsApi(axiosInstance)
   }
 }

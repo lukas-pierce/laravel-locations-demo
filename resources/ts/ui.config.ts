@@ -5,7 +5,21 @@ export default {
   icon: { clientBundle: { scan: true } },
   ui: {
     colors: {
-      primary: 'blue',
+      primary: 'sky',
+      neutral: 'mist',
+    },
+    modal: {
+      slots: {
+        overlay: 'z-10',
+        content: 'z-10',
+      },
+      variants: {
+        overlay: {
+          true: {
+            overlay: 'bg-black/40'
+          }
+        }
+      }
     },
   },
   components: {
@@ -23,8 +37,9 @@ export default {
       { '~/plugins/api': ['useApi'] },
     ],
     dirs: [
-      'resources/ts/stores/**/*.ts',
-      'resources/ts/utils/**/*.ts',
+      'resources/ts/stores/*.ts',
+      'resources/ts/utils/*.ts',
+      'resources/ts/composables/*.ts',
     ],
   },
 } satisfies NuxtUIOptions

@@ -1,21 +1,20 @@
 <template>
   <div class="locations-map flex flex-col">
 
-    <div class="locations-map-path-bar shrink-0 mb-3 flex items-center overflow-x-auto scrollbar-none">
+    <div class="locations-map-path-bar shrink-0 flex items-center overflow-x-auto scrollbar-none py-3 ml-4 pr-4 group-data-[collapsed=false]/dashboard-body:pr-0">
       <template v-for="(node, index) in parents" :key="node.id">
-        <div class="flex shrink-0 bg-default" :class="{ 'sticky left-0 z-10': node.id === store.parentId }">
-          <UButton
-            class="whitespace-nowrap"
-            :icon="isLocationNodeWithoutBoundary(node) ? 'i-lucide-square-dashed-x' : undefined"
-            :label="locationName(node, locationsLang)"
-            size="sm"
-            :color="node.id === store.parentId ? 'primary' : 'neutral'"
-            :variant="node.id === store.parentId ? 'solid' : 'soft'"
-            @mouseenter="setNodeHover(node, true)"
-            @mouseleave="setNodeHover(node, false)"
-            @click="activateNode(node)"
-          />
-        </div>
+        <UButton
+          class="shrink-0 whitespace-nowrap transition-none"
+          :class="{ 'sticky left-0 z-10 hover:bg-primary active:bg-primary': node.id === store.parentId }"
+          :icon="isLocationNodeWithoutBoundary(node) ? 'i-lucide-square-dashed-x' : undefined"
+          :label="locationName(node, locationsLang)"
+          size="sm"
+          :color="node.id === store.parentId ? 'primary' : 'neutral'"
+          :variant="node.id === store.parentId ? 'solid' : 'outline'"
+          @mouseenter="setNodeHover(node, true)"
+          @mouseleave="setNodeHover(node, false)"
+          @click="activateNode(node)"
+        />
         <JointArrow v-if="index < parents.length - 1" />
       </template>
 
@@ -27,7 +26,7 @@
         leave-active-class="hidden"
       >
         <UIcon v-if="store.loading && !children.length" name="i-lucide-loader-circle" class="shrink-0 size-4 animate-spin text-default/75 mx-2.5" />
-        <div v-else-if="children.length" class="relative flex shrink-0 items-center whitespace-nowrap rounded-md inset-ring inset-ring-slate-400 px-1">
+        <div v-else-if="children.length" class="relative flex shrink-0 items-center whitespace-nowrap rounded-md ring ring-neutral-400 px-1 bg-default">
           <UButton
             v-for="child in children"
             :key="child.id"
@@ -35,6 +34,7 @@
             :label="locationName(child, locationsLang)"
             size="sm"
             variant="link"
+            class="transition-none"
             @mouseenter="setNodeHover(child, true)"
             @mouseleave="setNodeHover(child, false)"
             @click="activateNode(child)"
@@ -43,7 +43,9 @@
       </Transition>
     </div>
 
-    <div id="map" ref="map-ref" class="map-viewport locations-map-viewport flex-1 border border-slate-300 bg-slate-100 rounded-md" />
+    <div class="flex-1 flex p-4 pt-0 group-data-[collapsed=false]/dashboard-body:pr-0">
+      <div id="map" ref="map-ref" class="map-viewport locations-map-viewport flex-1 ring ring-neutral-400 shadow-xs bg-neutral-100 rounded-md" />
+    </div>
 
     <!-- hide controls until Google Maps moves them into the map to prevent layout shifts -->
     <div class="hidden">
@@ -135,7 +137,7 @@ const initMap = async () => {
     zoomControl: true,
     cameraControl: false,
     mapTypeControlOptions: {
-      position: google.maps.ControlPosition.BLOCK_START_INLINE_END,
+      position: google.maps.ControlPosition.BLOCK_START_INLINE_START,
     },
 
     // zoom only when holding Cmd or Ctrl while scrolling

@@ -11,7 +11,9 @@
         class="flex-1 min-w-0"
         :rows="1"
         :maxrows="4"
+        :readonly="!auth.loggedIn"
         autoresize
+        @focus="onFocus"
         @keydown.enter="onEnter"
       />
       <UButton
@@ -25,21 +27,42 @@
 </template>
 
 <script setup lang="ts">
+import type { Message } from '~/lib/types'
+
 const store = useChatStore()
+const auth = useAuthStore()
+const { requireAuth } = useAuthModal()
 
 const emit = defineEmits<{
   // new message from another user (not my)
   (e: 'newIncomingMessage'): void
 }>()
 
+const isMyMessage = (message: Message) => message.user.id === auth.user?.id
+
 watch(() => store.messages.at(-1), (latest) => {
-  if (latest && !latest.isMe) emit('newIncomingMessage')
+  if (latest && !isMyMessage(latest)) emit('newIncomingMessage')
 }, { immediate: true })
 
 const message = ref('')
 
 const chatMessagesRef = useTemplateRef('chat-messages')
 const messageInputRef = useTemplateRef('message-input')
+
+const focusMessageInput = () => messageInputRef.value?.textareaRef?.focus()
+const unfocusMessageInput = () => messageInputRef.value?.textareaRef?.blur()
+
+const onFocus = async () => {
+  if (auth.loggedIn) return
+  unfocusMessageInput()
+  if (await requireAuth()) focusMessageInput()
+}
+
+// on auth user changed
+watch(() => auth.user?.id, () => {
+  message.value = ''
+  if (!auth.loggedIn) unfocusMessageInput()
+})
 
 let previousWidth = 0
 useResizeObserver(() => messageInputRef.value?.textareaRef, ([entry]) => {
@@ -54,14 +77,13 @@ useResizeObserver(() => messageInputRef.value?.textareaRef, ([entry]) => {
 
 const sendMessage = async () => {
   const content = message.value.trim()
-  if (!content) return
+  if (!content || !auth.user) return
 
   store.messages.push({
     id: store.messages.length + 1,
-    user: store.currentUser,
+    user: { id: auth.user.id, name: auth.user.name, avatarUrl: null },
     datetime: new Date().toISOString(),
     content,
-    isMe: true,
   })
 
   message.value = ''

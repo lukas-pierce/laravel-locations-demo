@@ -11,5 +11,4 @@ export interface Message {
   user: ChatUser
   datetime: DateISO
   content: string
-  isMe?: boolean
 }

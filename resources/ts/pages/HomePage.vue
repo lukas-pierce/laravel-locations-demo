@@ -1,8 +1,8 @@
 <template>
-  <main class="h-dvh w-full">
+  <main class="h-dvh w-full bg-muted">
     <UDashboardGroup class="static size-full flex-col">
-      <header id="app-header" class="px-4 py-2 bg-elevated border-b border-b-default flex justify-between">
-        <h1 class="text-lg font-black">Laravel Locations</h1>
+      <header id="app-header" class="px-4 py-2 bg-default border-b border-b-default flex items-center gap-3">
+        <h1 class="text-lg font-black mr-auto shrink-0">Laravel Locations</h1>
         <UChip
           :show="hasUnreadMessages"
           inset
@@ -10,17 +10,18 @@
           :ui="{ base: 'bg-rose-500 pointer-events-none' }"
         >
           <UDashboardSidebarCollapse
-            size="sm"
+            class="p-1"
             icon="i-lucide-message-circle-more"
             :aria-label="chatToggleLabel"
             aria-controls="chat-panel"
           />
         </UChip>
+        <HeaderUser />
       </header>
 
-      <div class="flex-1 min-h-0 flex group/dashboard-body" :data-collapsed="collapsed">
+      <div class="flex-1 min-h-0 flex group/dashboard-body bg-elevated/50 bg-dots" :data-collapsed="collapsed">
 
-        <div class="main-content flex-1 min-w-0 p-4 flex group-data-[collapsed=false]/dashboard-body:pr-0">
+        <div class="main-content flex-1 min-w-0 flex">
           <LocationsMap class="flex-1 min-w-0" />
           <!--<Placeholder class="flex-1 min-w-0 rounded-md" />-->
         </div>
