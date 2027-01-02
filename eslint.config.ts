@@ -105,6 +105,7 @@ export default defineConfig([
         registeredComponentsOnly: false,
       }],
       'vue/require-default-prop': 'off',
+      'vue/multi-word-component-names': 'off',
     },
   },
   // Vite's native config loader requires explicit extensions for relative imports.
